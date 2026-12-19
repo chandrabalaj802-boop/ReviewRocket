@@ -1,0 +1,24 @@
+# Supabase Postgres connection string (required - no SQLite)
+# Example (Session Pooler): postgresql://postgres.<project-ref>:<password>@aws-0-<region>.pooler.supabase.com:5432/postgres?sslmode=require
+DATABASE_URL=postgresql://postgres:chan%402224JITHU@db.nznkumhvqayxsakdbnti.supabase.co:5432/postgres
+# GitHub OAuth App credentials
+# Create at: https://github.com/settings/developers
+# Authorization callback URL: http://localhost:8000/auth/github/callback
+GITHUB_CLIENT_ID=Ov23lixyMmWsrR1Xixg1
+GITHUB_CLIENT_SECRET=ebe215d6a87b69e346327f815e632f07c19154fe
+
+# Random secret string used to verify X-Hub-Signature-256 on incoming webhooks
+# Generate with: python -c "import secrets; print(secrets.token_hex(32))"
+GITHUB_WEBHOOK_SECRET=3c266236ad0021f2be3c1171073492269ba12d370ceb6fb99972d4e84191543a
+
+# Google Gemini API key (free tier available at https://aistudio.google.com/apikey)
+GEMINI_API_KEY=AQ.Ab8RN6LS9jK_GlL42AInEnJVTiBM_kuim243mNx52YdqsmL_SQ
+GEMINI_MODEL=gemini-2.5-flash
+
+# Secret key for signing JWT auth cookies and encrypting stored GitHub tokens
+# Generate with: python -c "import secrets; print(secrets.token_hex(32))"
+JWT_SECRET=d55698669b4214c43b7da7d9fa20b9d6fe3541c38b555b42f583d4558ed6358f
+
+# Public URLs (no trailing slashes)
+FRONTEND_URL=http://localhost:5173
+BACKEND_URL=http://localhost:8000
