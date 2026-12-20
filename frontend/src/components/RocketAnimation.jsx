@@ -1,33 +1,18 @@
-import React, { useState } from 'react';
+import React from 'react';
 
-/**
- * Displays the user's exact attached rocket image (/assets/rocket.png) at bottom-left,
- * tilted toward top-right. When `launching` is true, flies diagonally to top-right
- * over ~1.5s with ease-in easing, slight scale-up, and a soft glow trail.
- */
 export default function RocketAnimation({ launching = false }) {
-  const [missingAsset, setMissingAsset] = useState(false);
-
   return (
-    <div className="rocket-stage" aria-hidden="true">
+    <div className={`rocket-stage ${launching ? 'launching' : ''}`} aria-hidden="true">
+      <svg className="rocket-path" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <path d="M4 96 96 4" />
+      </svg>
       <div className={`rocket-actor ${launching ? 'launching' : ''}`}>
-        <div className="rocket-glow-trail" />
-        {!missingAsset ? (
-          <img
-            src="/assets/rocket.png"
-            alt=""
-            className="rocket-image"
-            draggable={false}
-            onError={() => setMissingAsset(true)}
-          />
-        ) : (
-          <div className="rocket-placeholder">
-            <strong style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic' }}>
-              rocket.png
-            </strong>
-            <span>Save your exact image to /public/assets/rocket.png</span>
-          </div>
-        )}
+        <svg className="rocket-image" viewBox="0 0 100 120">
+          <path d="M50 5C35 22 29 40 29 67h42C71 40 65 22 50 5Z" />
+          <path d="M29 52 12 75l17-4M71 52l17 23-17-4M40 68v16l10-7 10 7V68" />
+          <circle cx="50" cy="43" r="7" />
+          <path d="M41 84 50 111l9-27" />
+        </svg>
       </div>
     </div>
   );

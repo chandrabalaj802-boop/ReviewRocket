@@ -43,14 +43,10 @@ export default function DashboardPage() {
     <div>
       <header className="page-header">
         <div>
-          <div className="page-eyebrow">Core Metrics</div>
-          <h1 className="page-title">Review Dashboard</h1>
-          <p className="page-subtitle">
-            Automated pull request health across your connected GitHub repositories.
-          </p>
+          <h1 className="page-title">Dashboard</h1>
         </div>
         <Link to="/repositories" className="btn btn-pink btn-sm">
-          Connect Repository
+          Connect repo
         </Link>
       </header>
 
@@ -60,62 +56,59 @@ export default function DashboardPage() {
         <>
           <section className="metrics-grid" aria-label="Core metrics">
             <article className="metric-card">
-              <div className="metric-label">Total PRs Reviewed</div>
+              <div className="metric-label">PRs reviewed</div>
               <div className="metric-value">{stats?.total_prs_reviewed ?? 0}</div>
-              <div className="metric-caption">Automated webhook reviews</div>
             </article>
 
             <article className="metric-card">
-              <div className="metric-label">Average Score</div>
+              <div className="metric-label">Average score</div>
               <div className="metric-value">
                 {stats?.total_prs_reviewed ? `${stats.average_score}` : '—'}
               </div>
-              <div className="metric-caption">Out of 100 across completed PRs</div>
             </article>
 
             <article className="metric-card">
-              <div className="metric-label">High-Severity Issues</div>
-              <div className="metric-value">{stats?.high_severity_issues ?? 0}</div>
-              <div className="metric-caption">Critical bugs & security catches</div>
+              <div className="metric-label">High issues</div>
+              <div className="metric-value metric-value-danger">
+                {stats?.high_severity_issues ?? 0}
+              </div>
             </article>
 
             <article className="metric-card">
-              <div className="metric-label">Repos Connected</div>
+              <div className="metric-label">Repos</div>
               <div className="metric-value">{stats?.repos_connected ?? 0}</div>
-              <div className="metric-caption">Active pull_request webhooks</div>
             </article>
           </section>
 
           <section className="card-outlined" style={{ marginBottom: '1.8rem' }}>
             <div className="chart-header">
               <div>
-                <div className="page-eyebrow">Quality Trajectory</div>
-                <h2 style={{ fontSize: '1.55rem' }}>Score Over Time</h2>
+                <h2 style={{ fontSize: '1.55rem' }}>Score over time</h2>
               </div>
-              <span style={{ color: 'var(--pink)', fontSize: '0.88rem' }}>
-                Last {stats?.score_trend?.length ?? 0} completed reviews
-              </span>
             </div>
-            <ScoreTrendChart data={stats?.score_trend ?? []} />
+            {stats?.score_trend?.length ? (
+              <ScoreTrendChart data={stats.score_trend} />
+            ) : (
+              <p className="dashboard-empty">No reviews yet.</p>
+            )}
           </section>
 
           <section className="card-outlined">
             <div className="chart-header">
               <div>
-                <div className="page-eyebrow">Activity</div>
-                <h2 style={{ fontSize: '1.55rem' }}>Recent Reviews</h2>
+                <h2 style={{ fontSize: '1.55rem' }}>Recent reviews</h2>
               </div>
               <Link to="/reviews" className="btn btn-outline btn-sm">
-                View All Reviews
+                View all
               </Link>
             </div>
 
             {!stats?.recent_reviews?.length ? (
               <EmptyState
-                title="No pull request reviews yet"
-                description="Enable automated reviews on a repository, then open or update a pull request to see ReviewRocket in action."
+                title="No reviews yet."
+                description="Enable reviews on a repo, then open a pull request."
                 action={
-                  <Link to="/repositories" className="btn btn-pink btn-sm">
+                  <Link to="/repositories" className="btn btn-outline btn-sm">
                     Go to Repositories
                   </Link>
                 }
